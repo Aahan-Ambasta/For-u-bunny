@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Bunny’s Golden Hour</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background emoji container -->
+  <div id="bg-emojis"></div>
+
+  <!-- Scene 1: Arrival -->
+  <div id="scene1" class="scene active">
+    <h1>Welcome to Bunny’s Golden Hour</h1>
+    <p>Between 4 PM and 6 PM, the world glows just for you.</p>
+    <button id="startBtn" class="btn">Begin</button>
+  </div>
+
+  <!-- Scene 2: Wolf Walk & Compliment Trail -->
+  <div id="scene2" class="scene">
+    <div class="wolf-container">
+      <span id="wolf" class="wolf">🐺</span>
+    </div>
+    <button id="next2" class="btn" disabled>Continue</button>
+  </div>
+
+  <!-- Scene 3: Iced Tea Ritual -->
+  <div id="scene3" class="scene">
+    <div id="tea-glass"></div>
+    <p id="tea-msg">You refresh me in ways no drink ever could.</p>
+    <button id="next3" class="btn" disabled>Continue</button>
+  </div>
+
+  <!-- Scene 4: Companion’s Promise -->
+  <div id="scene4" class="scene">
+    <h1>Companion’s Promise</h1>
+    <p>🐺 I’ll guard your joy like it’s my own.</p>
+    <button id="next4" class="btn">Continue</button>
+  </div>
+
+  <!-- Scene 5: Finale Emoji Shower + Messages -->
+  <div id="scene5" class="scene">
+    <h1>Under Moonlit Stars</h1>
+    <p>You make every hour golden. This one glows because of you.</p>
+    <div id="message-container"></div>
+    <div id="emojis"></div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

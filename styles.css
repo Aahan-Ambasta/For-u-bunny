@@ -1,0 +1,197 @@
+/* Global Reset & Layout */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+  overflow: hidden;
+  height: 100vh;
+  transition: background 1s ease;
+}
+
+/* Golden hour vs Night */
+body.golden-hour {
+  background: linear-gradient(135deg, #FFD9C0, #C0FFD9, #000);
+}
+body.night {
+  background: linear-gradient(135deg, #1F425F, #2E3E50);
+}
+
+/* Scene wrapper */
+.scene {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+.scene.active {
+  opacity: 1; pointer-events: all;
+}
+
+/* Headings & text */
+h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.8rem;
+  text-shadow: 0 0 8px rgba(255,215,0,0.8);
+}
+p {
+  font-size: 1.1rem;
+  margin-bottom: 1.5rem;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.8rem 2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 30px;
+  background: linear-gradient(45deg, #FFD9C0, #C0FFD9);
+  color: #000;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(0,0,0,0.5);
+  transition: transform 0.2s, opacity 0.5s;
+}
+.btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.btn:hover:not(:disabled) {
+  transform: scale(1.05);
+}
+
+/* Background emojis */
+#bg-emojis {
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 0;
+}
+.bg-emoji {
+  position: absolute;
+  bottom: -20px;
+  font-size: 1.4rem;
+  animation: floatBg var(--bg-emoji-duration, 10s) linear forwards;
+  opacity: 0.8;
+}
+@keyframes floatBg {
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Scene 2 – Wolf walk */
+.wolf-container {
+  width: 100%; height: 120px;
+  overflow: hidden; position: relative;
+  margin-bottom: 1rem;
+}
+.wolf {
+  font-size: 5rem;
+  position: absolute; bottom: 0; left: -15%;
+}
+.wolf.walk {
+  animation: walk 4s linear forwards;
+}
+@keyframes walk {
+  to { left: 115%; }
+}
+/* Compliment trail behind wolf */
+.trail-compliment {
+  position: absolute;
+  background: rgba(255,215,0,0.2);
+  color: #FFD700;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  pointer-events: none;
+  animation: trailFade 2s forwards;
+}
+@keyframes trailFade {
+  to { transform: translateY(-40px); opacity: 0; }
+}
+
+/* Scene 3 – Tea glass */
+#tea-glass {
+  width: 80px; height: 120px;
+  border: 3px solid #FFD9C0;
+  border-radius: 15px 15px 30px 30px;
+  position: relative; cursor: pointer;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+#tea-glass:hover { transform: scale(1.1); }
+/* half-glass fill (one side) */
+#tea-glass::before {
+  content: '';
+  position: absolute; bottom: 0; left: 0;
+  width: 50%; height: 0;
+  background: linear-gradient(#FFD9C0, #C0FFD9);
+  transition: height 2s ease;
+}
+#tea-glass.filled::before {
+  height: 70%;
+}
+/* rising bubbles */
+#tea-glass .bubble {
+  position: absolute;
+  width: 6px; height: 6px;
+  background: rgba(255,255,255,0.7);
+  border-radius: 50%;
+  animation: riseBubble 2s ease-out forwards;
+  pointer-events: none;
+}
+@keyframes riseBubble {
+  to { transform: translateY(-100%); opacity: 0; }
+}
+#tea-msg {
+  opacity: 0;
+  color: #C0FFD9;
+  transition: opacity 1s ease;
+}
+#tea-msg.visible {
+  opacity: 1;
+}
+
+/* Scene 5 – Dark Finale + Emoji Shower + Messages */
+#scene5 {
+  background: #000;
+}
+#emojis {
+  position: absolute; inset: 0;
+  pointer-events: none; z-index: 1;
+  overflow: hidden;
+}
+.emoji {
+  position: absolute;
+  font-size: 1.6rem;
+  animation: floatUp 4s ease-out forwards;
+  opacity: 0.9;
+}
+@keyframes floatUp {
+  to { transform: translateY(-110vh); opacity: 0; }
+}
+
+/* Floating message boxes */
+#message-container {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.message-box {
+  position: absolute;
+  padding: 12px 16px;
+  max-width: 160px;
+  background: rgba(0,0,0,0.6);
+  border-radius: 16px;
+  font-size: 1.2rem;
+  text-align: center;
+  opacity: 0.9;
+  /* CSS variables for drift */
+  --dx: 0px; --dy: -100px;
+  animation: floatMsg var(--msg-duration, 12s) ease-in-out forwards;
+}
+@keyframes floatMsg {
+  to {
+    transform: translate(var(--dx), var(--dy)) rotate(10deg);
+    opacity: 0;
+  }
+}
